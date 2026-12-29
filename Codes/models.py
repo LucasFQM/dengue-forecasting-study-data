@@ -102,9 +102,9 @@ class ForecastModels:
             EMA value obtained for the training window.
         """
 
-        prev = 0.5 * (train_window[-2] + train_window[-3])
+        prev = 0.5 * (train_window[0] + train_window[1])
 
-        for i in range(len(train_window) - 2, len(train_window)):
+        for i in range(1, len(train_window)):
             z_t = train_window[i]
             ema_t = alpha * z_t + (1 - alpha) * prev
             prev = ema_t
