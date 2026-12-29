@@ -8,7 +8,7 @@ from models import ForecastModels, Metrics
 # ==================== PATHS ====================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "Data"
+DATA_DIR = BASE_DIR / "data"
 
 
 # ==================== DATA CONFIGURATION ====================
