@@ -150,13 +150,23 @@ The main experimental parameters are defined in `main.py`. The current default c
 
 The following table specifies the forecasting and simulation parameters adjusted across the experiments reported in the manuscript. All other parameters remained at their default values defined in `main.py`.
 
-| **Parameter**                      | **Table 3** | **Table 4** | **Table 5**      | **Table 6** | **Figure 5** | **Figure 6** | **Figure 7** | **Figure 8** | **Figure 9** | **Figure 10**    | **Figure 11**    | **Figure 12**    |
-| ---------------------------------- | ----------- | ----------- | ---------------- | ----------- | ------------ | ------------ | ------------ | ------------ | ------------ | ---------------- | ---------------- | ---------------- |
-| Forecasting models                 | SMA         | SMA         | EMA              | EMA         | SMA          | EMA          | SMA          | SMA          | SMA          | EMA              | EMA              | EMA              |
-| Rolling window                     | 3 and 5     | 3           | 3                | 3           | 3            | 3            | 3 and 5      | 3 and 5      | 3 and 5      | 3                | 3                | 3                |
-| EMA smoothing parameter (α)        | None        | None        | 0.2, 0.5 and 0.7 | 0.5         | None         | 0.5          | None         | None         | None         | 0.2, 0.5 and 0.7 | 0.2, 0.5 and 0.7 | 0.2, 0.5 and 0.7 |
-| Student's t degrees of freedom (ν) | 3           | 1, 3 and 5  | 3                | 1, 3 and 5  | 3            | 3            | 3            | 3            | 3            | 3                | 3                | 3                |
-| Monte Carlo simulations            | 300         | 300         | 300              | 300         | 300          | 300          | 0 to 1000    | 0 to 1000    | 0 to 1000    | 0 to 1000        | 0 to 1000        | 0 to 1000        |
+| **Parameter**                      | **Table 3** | **Table 4** | **Table 5**      | **Table 6** | **Figure 5** | **Figure 6** | **Figure 7**     | **Figure 8**     | **Figure 9**     | **Figure 10**    | **Figure 11**    | **Figure 12**    |
+| ---------------------------------- | ----------- | ----------- | ---------------- | ----------- | ------------ | ------------ | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
+| Forecasting models                 | SMA         | SMA         | EMA              | EMA         | SMA          | EMA          | SMA              | SMA              | SMA              | EMA              | EMA              | EMA              |
+| Rolling window                     | 3 and 5     | 3           | 3                | 3           | 3            | 3            | 3 and 5          | 3 and 5          | 3 and 5          | 3                | 3                | 3                |
+| EMA smoothing parameter (α)        | None        | None        | 0.2, 0.5 and 0.7 | 0.5         | None         | 0.5          | None             | None             | None             | 0.2, 0.5 and 0.7 | 0.2, 0.5 and 0.7 | 0.2, 0.5 and 0.7 |
+| Student's t degrees of freedom (ν) | 3           | 1, 3 and 5  | 3                | 1, 3 and 5  | 3            | 3            | 3                | 3                | 3                | 3                | 3                | 3                |
+| Monte Carlo simulations            | 300         | 300         | 300              | 300         | 300          | 300          | 50, 300 and 1000 | 50, 300 and 1000 | 50, 300 and 1000 | 50, 300 and 1000 | 50, 300 and 1000 | 50, 300 and 1000 |
+
+The following table specifies the configuration of the remaining results.
+
+| **Result** | **Configuration**                                                  |
+| ---------- | ------------------------------------------------------------------ |
+| Table 2    | 2022–2025; ADF with 15 lags; KPSS with automatic lag selection     |
+| Table 7    | SMA (n = 3) and EMA (n = 3, α = 0.5); ν = 3; 300 simulations       |
+| Figure 2   | Weekly cases, 2014–2025                                            |
+| Figure 3   | STL, 2014–2025; period = 52; robust = True                         |
+| Figure 4   | PACF, 2024; 26 lags; Yule-Walker                                   |
 
 ---
 
