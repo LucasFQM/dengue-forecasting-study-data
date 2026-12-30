@@ -157,7 +157,8 @@ class TimeSeriesAnalysis:
 
         """
         Perform pairwise Diebold-Mariano (DM) tests to compare
-        SMA, EMA, and Naive forecasting methods.
+        SMA, EMA, and Naive forecasting methods, using the
+        Newey-West variance estimator.
 
         Parameters
         ----------
@@ -195,6 +196,8 @@ class TimeSeriesAnalysis:
             ("EMA", "Naive")
         ]
 
+        n_lags = int(np.floor(4 * (n / 100) ** (2 / 9)))
+
         results = []
 
         for model1, model2 in comparisons:
@@ -203,8 +206,15 @@ class TimeSeriesAnalysis:
             errors2 = actual - forecasts[model2]
 
             d = errors1**2 - errors2**2
+            u = d - np.mean(d)
 
-            dm_stat = np.mean(d) / np.sqrt(np.var(d, ddof=1) / len(d))
+            variance = np.sum(u**2) / len(d)
+
+            for k in range(1, n_lags + 1):
+                weight = 1 - k / (n_lags + 1)
+                variance += 2 * weight * np.sum(u[k:] * u[:-k]) / len(d)
+
+            dm_stat = np.mean(d) / np.sqrt(variance / len(d))
 
             p_value = 2 * t.sf(abs(dm_stat), df=len(d) - 1)
 
@@ -215,4 +225,3 @@ class TimeSeriesAnalysis:
             })
 
         return pd.DataFrame(results)
-
