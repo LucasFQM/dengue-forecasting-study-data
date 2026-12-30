@@ -163,7 +163,7 @@ The following table specifies the configuration of the remaining results.
 | **Result** | **Configuration**                                                  |
 | ---------- | ------------------------------------------------------------------ |
 | Table 2    | 2022–2025; ADF with 15 lags; KPSS with automatic lag selection     |
-| Table 7    | SMA (n = 3) and EMA (n = 3, α = 0.5); ν = 3; 300 simulations       |
+| Table 7    | SMA (n = 3) and EMA (n = 3, α = 0.5); ν = 3; 300 simulations; Newey-West variance with 4 lags |
 | Figure 2   | Weekly cases, 2014–2025                                            |
 | Figure 3   | STL, 2014–2025; period = 52; robust = True                         |
 | Figure 4   | PACF, 2024; 26 lags; Yule-Walker                                   |
@@ -177,7 +177,7 @@ The following table specifies the configuration of the remaining results.
 - The estimated local standard deviation acts as a scale parameter for the Student's t-distributed random variates.
 - Negative simulated values are set to zero.
 - The nominal 95% prediction intervals may exhibit different empirical coverage levels depending on the degrees of freedom.
-- The Diebold-Mariano test compares SMA, EMA, and Naive forecasts pairwise for each municipality.
+- The Diebold-Mariano test compares SMA, EMA, and Naive forecasts pairwise for each municipality, using the Newey-West variance estimator to account for serial correlation.
 
 ---
 
